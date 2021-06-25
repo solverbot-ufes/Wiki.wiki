@@ -15,6 +15,10 @@ Para atualizar algum pacote da *Raspberry 4*, é necessário entrar no arquivo "
 - Desta forma, a *raspberry* tem conexão com a internet e pode atualizar os seus pacotes ou fazer download de outros arquivos.
 - Caso não queira conectar via SSH, ou queira reconfigurar o arquivo 50-cloud-init.yaml sem estar logado ao **SolverBot**, é só conectá-la a um monitor e a um teclado e seguir as instruções.
 
-Para atualizar algum pacote do **SolverBot**, é necessário entrar no mesmo arquivo "50-cloud-init.yaml" e comentar tudo pertencente a *"bridges"* e retirar os comentários de *"eth1"*. **[ainda não foi testado]**
+Para atualizar algum pacote do **SolverBot**, é necessário entrar no mesmo arquivo "50-cloud-init.yaml" e comentar tudo pertencente a *"bridges"* e retirar os comentários as seguintes linhas de *"eth1"*. **[ainda não foi testado]**
+>> optional: true
+>> dhcp4-overrides:
+>> route-metric: 50
 
-**OBS:** A *Raspberry 4* não tem conexão via WiFi, por isso, para que seja possível acessá-la de forma remota, é necessário que seja em *Bridge* com o **SolverBot**. Então, após fazer as atualizações necessárias, entrar no arquivo já especificado e voltar as configurações originais. Quando a *Raspberry 4* for reiniciada, ela já estará preparada para se conectar via cabo *ethernet* com o **SolverBot**.
+
+**OBS:** A *Raspberry 4* não tem conexão via WiFi, por isso, para que seja possível acessá-la de forma remota, é necessário que seja em *Bridge* com o **SolverBot**. Então, após fazer as atualizações necessárias, entrar no arquivo já especificado e voltar as configurações originais. Quando a *Raspberry 4* for reiniciada, ela já estará preparada para se conectar via cabo *ethernet* com o **SolverBot**. 
