@@ -1,24 +1,34 @@
-Ultima atualização em: 25/06/2021
+Ultima atualização em: 28/06/2021
 
-# Sincronização de todos os Dispositivos Conectados (PC // **SolverBot** // Raspberry 4)
+# Sincronização de todos os dispositivos conectados (PC // **SolverBot** // Raspberry 4)
 
-Para que todos os relógios estejam sincronizados e atualizados, é necessário que algum dispositivo com internet seja o servidor e os outros seus clientes. A sincronização é feita via Chrony e, até o momento, todos os dispositivos ja o tem instalado.
+A sincronização é feita via Chrony, uma implementação versátil do Network Time Protocol (NTP) que pode sincronizar o relógio do sistema com servidores NTP, relógios de referência. Então, para que todos os clocks estejam sincronizados e atualizados, é necessário que algum dispositivo com internet seja o servidor e os outros seus clientes.
 
-O arquivo alterado foi o "/etc/chrony/chrony.conf" de todos os dispositivos. Para que tudo funcione, é necessário fixar o IP da Raspberry (10.10.10.190 // ja foi feito em "etc/netplan/50...") e o IP do PC (10.10.10.191***).
+Para tal, é preciso instalar o chrony em todos os dispositivos e editar o arquivo "/etc/chrony/chrony.conf".
 
-restartar o chrony pra ver se ta funcionando
-sudo systemctl restart chrony
+No servidor, a seguinte linha tem que ser adicionada depois de "makestep 1 3":
+> allow 10.10.10.191/24 (IP do servidor)
 
-Para verificar 
->> timedatectl
-System clock synchronized: yes
+Nos clientes, duas linhas precisam ser adicionadas. Uma depois de "pool 2.ubuntu.pool.ntp.org iburst maxsources 2":
+> pool 10.10.10.191 iburst (com o IP do servidor)
 
+e outra depois de "makestep 1 3":
+> server 10.10.10.191
 
-Caso não esteja sincronizado com o server (sincronizar manualmente)
+Para que tudo funcione, é necessário fixar o IP de todos os dispostivos. O da Raspberry (10.10.10.190 // ja foi feito em "etc/netplan/50...") e o IP do PC (10.10.10.191). O IP do SolverBot é sempre 10.10.10.10 .
 
-sudo ntpdate -q 10.10.10.191 (IP do servidor)
+Após essa configuração, reinicie o chrony:
+> sudo systemctl restart chrony
 
+E verifique se os clientes estão sincronizados com o comando:
+> timedatectl
 
+Se no resultado diz "System clock synchronized: yes", então, aquele cliente está sincronizado com o server.
 
-*** https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux
-https://linuxize.com/post/how-to-configure-static-ip-address-on-ubuntu-20-04/
+Caso não esteja sincronizado com o server, tente sincronizar manualmente:
+
+> sudo ntpdate -q 10.10.10.191 (IP do servidor)
+
+Repita o processo do timedatectl para verificar se está sincronizado.
+
+Caso haja dúvida para transformar o IP em IP estático, [esse exemplo](https://linuxconfig.org/how-to-configure-static-ip-address-on-ubuntu-18-04-bionic-beaver-linux) foi usado para o ubuntu server e [esse exemplo](https://linuxize.com/post/how-to-configure-static-ip-address-on-ubuntu-20-04/) para o ubuntu desktop.
