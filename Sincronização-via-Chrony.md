@@ -7,7 +7,7 @@ A sincronização é feita via Chrony, uma implementação versátil do Network 
 Para tal, é preciso instalar o chrony em todos os dispositivos e editar o arquivo "/etc/chrony/chrony.conf".
 
 No servidor, a seguinte linha tem que ser adicionada depois de "makestep 1 3":
-> allow 10.10.10.191/24 (IP do servidor)
+> allow 10.10.10.0/24 (Endereços dados pelo roteador do SolverBot. O IP do servidor é 10.10.10.191)
 
 Nos clientes, duas linhas precisam ser adicionadas. Uma depois de "pool 2.ubuntu.pool.ntp.org iburst maxsources 2":
 > pool 10.10.10.191 iburst (com o IP do servidor)
